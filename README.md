@@ -13,7 +13,7 @@ Based on [Andrej Karpathy's LLM wiki pattern](https://gist.github.com/karpathy/4
   - `LOG.md` - append-only session journal
   - `lessons.md` - global rules Claude learns from its own mistakes
   - `profile.md` - who you are
-  - `projects/` - one page per project: stack, decisions, current state, gotchas
+  - `projects/` - one page per project: stack, decisions, current state, gotchas. Each page carries three status lines near the top (`Status`, `Last checked`, `Verified by`) that Claude keeps current on every touch
 - A SessionStart hook that pulls the repo and loads the index into context
 - A Stop hook that blocks a session from ending if work happened but memory was never updated
 - A second Stop hook that auto-commits and pushes, so nothing is manual

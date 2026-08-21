@@ -55,6 +55,11 @@ Global rules only, one per line. Append new lessons at the bottom with a date. P
 ```markdown
 One markdown page per project, filename kebab-case.
 Each page holds: stack, key decisions, current state, gotchas.
+Near the top of every page, three plain lines (no frontmatter):
+Status: active / paused / outdated / archived
+Last checked: YYYY-MM-DD
+Verified by: human / AI
+Add them if missing, update them on every touch.
 Keep entries terse. Facts and decisions only.
 When two pages share a real dependency (client, infra, framework, applicable lesson), add a `Related:` line linking them with a few words on why.
 ```
@@ -152,6 +157,7 @@ Add these sections (create the file if missing, keep anything already there):
 - A SessionStart hook pulls the repo and injects INDEX.md into context. Before working on a known project, read its page in `~/brain/projects/`.
 - After substantive work (new project, milestone, decision, gotcha discovered): update or create the relevant `projects/` page, append one line to LOG.md, update INDEX.md if a page was added. The Stop hook auto-commits and pushes ~/brain; just update the files. Do not wait to be asked.
 - Project-specific lessons live in that project's `projects/` page, not in lessons.md. lessons.md is global rules only.
+- When creating or updating a `projects/` page, keep these three fields near the top of the file (add them if missing, update them on every touch): `Status: active / paused / outdated / archived`, `Last checked: YYYY-MM-DD`, `Verified by: human / AI`. Plain lines, no frontmatter, no file renames.
 - When creating or updating a `projects/` page, add or update a `Related:` line linking pages with a real shared dependency (client, infra, framework, applicable lesson), with a few words on why. No links without a concrete reason. When a `Related:` line points at a page, open that page too before working.
 - Keep entries terse. Facts and decisions only. Never store secrets or credentials in ~/brain.
 ```
