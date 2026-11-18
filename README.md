@@ -9,12 +9,14 @@ Based on [Andrej Karpathy's LLM wiki pattern](https://gist.github.com/karpathy/4
 ## What you get
 
 - `~/brain`, a private GitHub repo of markdown files:
-  - `INDEX.md` - one line per page, injected into every session
+  - `INDEX.md` - one line per page
   - `LOG.md` - append-only session journal
-  - `lessons.md` - global rules Claude learns from its own mistakes
+  - `lessons.md` - at most 30 one-line global rules Claude learns from your corrections, loaded into every session
   - `profile.md` - who you are
   - `projects/` - one page per project: stack, decisions, current state, gotchas. Each page carries three status lines near the top (`Status`, `Last checked`, `Verified by`) that Claude keeps current on every touch
-- A SessionStart hook that pulls the repo and loads the index into context
+- A SessionStart hook that pulls the repo and loads the lessons, the current project's lessons and a compact index into context (also after /clear and compaction), and warns when the repo is out of sync
+- A UserPromptSubmit hook that notices when you are correcting Claude and will not let the turn end until a rule is written, sharpened, or dismissed with a reason
+- A log of every correction and a `/prune-lessons` command that reports repeat corrections per week
 - A Stop hook that blocks a session from ending if work happened but memory was never updated
 - A second Stop hook that auto-commits and pushes, so nothing is manual
 - Cross-machine sync through git
@@ -37,7 +39,7 @@ Prefer not to fetch? Copy the contents of [PROMPT.md](PROMPT.md) and paste it in
 
 - Every session opens with your brain index already in context. Claude opens project pages only when relevant.
 - When a session does real work, Claude updates the project page and logs one line before the session can end. The hook pushes it.
-- When you correct a mistake, Claude appends the rule to `lessons.md` so it is not repeated.
+- When you correct a mistake, Claude writes a one-line rule to `lessons.md` and every later session starts with it. Correct the same thing twice and the rule is marked repeated, sharpened, and Claude proposes a hook that makes the mistake impossible.
 - Clone your brain repo on a second machine, run the same install, and both stay in sync.
 
 ## Notes
